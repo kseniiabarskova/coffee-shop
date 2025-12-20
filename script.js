@@ -1,374 +1,210 @@
-const coffeeData = {
-    cappuccino: {
-        name: "Cappuccino",
-        image: "Images/coffee.png",
-        items: [
-            { 
-                id: 1, 
-                name: "Cinnamon and Cocoa", 
-                price: "₹99", 
-                image: "Images/cappuccino-1.png",
-                buttonName: "cappuccino-1"
-            },
-            { 
-                id: 2, 
-                name: "Drizzled with Caramel", 
-                price: "₹99", 
-                image: "Images/cappuccino-2.png",
-                buttonName: "cappuccino-2"
-            },
-            { 
-                id: 3, 
-                name: "Bursting Blueberry", 
-                price: "₹99", 
-                image: "Images/cappuccino-3.png",
-                buttonName: "cappuccino-3"
-            },
-            { 
-                id: 4, 
-                name: "Dalgona Macha", 
-                price: "₹99", 
-                image: "Images/cappuccino-4.png",
-                buttonName: "cappuccino-4"
-            },
-            { 
-                id: 5, 
-                name: "Coco & Vanilla Cream", 
-                price: "₹99", 
-                image: "Images/cappuccino-5.png",
-                buttonName: "cappuccino-5"
-            },
-            { 
-                id: 6, 
-                name: "Whipped chocolate", 
-                price: "₹99", 
-                image: "Images/cappuccino-6.png",
-                buttonName: "cappuccino-6"
-            }
-        ]
+const coffeeData = [
+    {
+        id: 1,
+        name: 'Классический Капучино',
+        type: 'cappuccino',
+        description: 'Сбалансированное сочетание эспрессо, горячего молока и молочной пены. Классический итальянский напиток с насыщенным вкусом.',
+        image: 'Images/капучино.jpg',
+        basePrice: 150
     },
-    latte: {
-        name: "Latte",
-        image: "Images/coffee.png",
-        items: [
-            { 
-                id: 7, 
-                name: "Vanilla Latte", 
-                price: "₹110", 
-                image: "Images/latte-1.png",
-                buttonName: "latte-1"
-            },
-            { 
-                id: 8, 
-                name: "Caramel Latte", 
-                price: "₹110", 
-                image: "Images/latte-2.png",
-                buttonName: "latte-2"
-            },
-            { 
-                id: 9, 
-                name: "Hazelnut Latte", 
-                price: "₹110", 
-                image: "Images/latte-3.png",
-                buttonName: "latte-3"
-            }
-        ]
+    {
+        id: 2,
+        name: 'Капучино с корицей',
+        type: 'cappuccino',
+        description: 'Традиционный капучино с тонким ароматом корицы. Идеально для холодных дней.',
+        image: 'Images/капучиноКорица.webp',
+        basePrice: 155
     },
-    americano: {
-        name: "Americano",
-        image: "Images/coffee.png",
-        items: [
-            { 
-                id: 10, 
-                name: "Classic Americano", 
-                price: "₹85", 
-                image: "Images/americano-1.png",
-                buttonName: "americano-1"
-            },
-            { 
-                id: 11, 
-                name: "Iced Americano", 
-                price: "₹90", 
-                image: "Images/americano-2.png",
-                buttonName: "americano-2"
-            }
-        ]
+    {
+        id: 3,
+        name: 'Капучино с какао',
+        type: 'cappuccino',
+        description: 'Нежный капучино с натуральным какао. Шоколадные ноты гармонируют с кофейным вкусом.',
+        image: 'Images/капучиноКакао.avif',
+        basePrice: 160
     },
-    espresso: {
-        
-        items: [
-            { 
-                id: 12, 
-                name: "Single Espresso", 
-                price: "₹75", 
-                image: "Images/espresso-1.png",
-                buttonName: "espresso-1"
-            },
-            { 
-                id: 13, 
-                name: "Double Espresso", 
-                price: "₹120", 
-                image: "Images/espresso-2.png",
-                buttonName: "espresso-2"
-            }
-        ]
+    {
+        id: 4,
+        name: 'Капучино Мокко',
+        type: 'cappuccino',
+        description: 'Смесь капучино и мокко. Насыщенный вкус кофе с шоколадным оттенком.',
+        image: 'Images/капучиноМокко.webp',
+        basePrice: 170
     },
-    flatWhite: {
-        name: "Flat White",
-        image: "Images/coffee.png",
-        items: [
-            { 
-                id: 14, 
-                name: "Classic Flat White", 
-                price: "₹105", 
-                image: "Images/flat-white-1.png",
-                buttonName: "flatWhite-1"
-            },
-            { 
-                id: 15, 
-                name: "Coconut Flat White", 
-                price: "₹115", 
-                image: "Images/flat-white-2.png",
-                buttonName: "flatWhite-2"
-            }
-        ]
+    {
+        id: 5,
+        name: 'Классический Латте',
+        type: 'latte',
+        description: 'Мягкий кофейный напиток с преобладанием молока. Идеален для утреннего кофе.',
+        image: 'Images/Латте.jpg',
+        basePrice: 140
+    },
+    {
+        id: 6,
+        name: 'Латте Макиато',
+        type: 'latte',
+        description: 'Латте с красивыми слоями. Молоко, пена и эспрессо создают визуальный эффект.',
+        image: 'Images/ЛаттеМакиато.jpg',
+        basePrice: 145
+    },
+    {
+        id: 7,
+        name: 'Латте Ванильный',
+        type: 'latte',
+        description: 'Классический латте с ванильным сиропом. Нежный сладкий вкус.',
+        image: 'Images/ЛаттеВанильный.webp',
+        basePrice: 155
+    },
+    {
+        id: 8,
+        name: 'Латте Карамель',
+        type: 'latte',
+        description: 'Латте с карамельным сиропом. Сладкий и сбалансированный вкус.',
+        image: 'Images/ЛаттеКарамель.webp',
+        basePrice: 160
+    },
+    {
+        id: 9,
+        name: 'Латте Медовый',
+        type: 'latte',
+        description: 'Латте с натуральным медом. Натуральная сладость и нежный вкус.',
+        image: 'Images/ЛаттеМедовый.jpg',
+        basePrice: 165
+    },
+    {
+        id: 10,
+        name: 'Классический Американо',
+        type: 'americano',
+        description: 'Эспрессо с добавлением горячей воды. Крепкий, но нежный напиток.',
+        image: 'Images/Американо.jpg',
+        basePrice: 120
+    },
+    {
+        id: 11,
+        name: 'Американо с молоком',
+        type: 'americano',
+        description: 'Американо с молоком. Смягчает горечь и добавляет кремовость.',
+        image: 'Images/АмериканосМолоком.jpg',
+        basePrice: 130
+    },
+    {
+        id: 12,
+        name: 'Долгий Американо',
+        type: 'americano',
+        description: 'Американо с большим количеством воды. Мягкий вкус для долгого наслаждения.',
+        image: 'Images/ДолгийАмерикано.webp',
+        basePrice: 125
+    },
+    {
+        id: 13,
+        name: 'Эспрессо Одинарный',
+        type: 'espresso',
+        description: 'Один шот эспрессо. Концентрированный вкус настоящего кофе.',
+        image: 'Images/Эспрессо.webp',
+        basePrice: 80
+    },
+    {
+        id: 14,
+        name: 'Эспрессо Двойной',
+        type: 'espresso',
+        description: 'Два шота эспрессо. Для любителей насыщенного кофейного вкуса.',
+        image: 'Images/ЭспрессоДвойной.webp',
+        basePrice: 100
+    },
+    {
+        id: 15,
+        name: 'Эспрессо Макиато',
+        type: 'espresso',
+        description: 'Эспрессо с небольшой шапкой молочной пены. Смягчает интенсивность.',
+        image: 'Images/ЭспрессоМакиато.webp',
+        basePrice: 110
+    },
+    {
+        id: 16,
+        name: 'Классический Флэт Уайт',
+        type: 'flatwhite',
+        description: 'Два шота эспрессо с молоком. Кремовая текстура и сбалансированный вкус.',
+        image: 'Images/ФлэтУайт.jfif',
+        basePrice: 160
+    },
+    {
+        id: 17,
+        name: 'Флэт Уайт Интенсивный',
+        type: 'flatwhite',
+        description: 'Флэт уайт с дополнительным шотом эспрессо. Более насыщенный вкус.',
+        image: 'Images/ФлэтУайтИнт.webp',
+        basePrice: 175
     }
-};
+];
 
-let currentCoffeeType = 'cappuccino';
+
+let selectedType = 'all';
 
 document.addEventListener('DOMContentLoaded', function() {
-    initApp();
+    // Обработчики для кнопок фильтров
+    document.querySelectorAll('.coffee-type-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            // Удаляем активный класс у всех кнопок
+            document.querySelectorAll('.coffee-type-btn').forEach(b => {
+                b.classList.remove('active');
+            });
+            // Добавляем активный класс нажатой кнопке
+            this.classList.add('active');
+            // Обновляем выбранный тип
+            selectedType = this.dataset.type;
+            // Фильтруем карточки
+            filterAndRenderCoffee();
+        });
+    });
+    
+    // Обработчик поиска
+    document.getElementById('searchInput').addEventListener('input', function(e) {
+        filterAndRenderCoffee(e.target.value);
+    });
+    
+    // Первоначальная отрисовка
+    filterAndRenderCoffee();
 });
 
-function initApp() {
-    initSliderImages();;
-    renderCoffeeCards('cappuccino');
-    setupSliderHandlers();
-    setupArrowHandlers();
-    setupSearchHandler();
-    setupAddToCartHandlers();
-    
-    loadOrderCounter();
-}
+document.addEventListener('DOMContentLoaded', function() {
+    filterAndRenderCoffee(); 
+});
 
-function loadOrderCounter() {
-    const orders = JSON.parse(localStorage.getItem('orders')) || [];
-    const counter = document.getElementById('num');
-    
-    if (counter) {
-        counter.textContent = orders.length;
+function filterAndRenderCoffee(searchTerm = '') {
+    let filtered = coffeeData;
+
+    if (selectedType !== 'all') {
+        filtered = filtered.filter(c => c.type === selectedType);
     }
+
+    if (searchTerm) {
+        const q = searchTerm.toLowerCase();
+        filtered = filtered.filter(c =>
+            c.name.toLowerCase().includes(q)
+        );
+    }
+
+    renderCoffeeCards(filtered);
 }
 
-function initSliderImages() {
-    const sliderCards = document.querySelectorAll('.slider-card');
+function renderCoffeeCards(coffees) {
+    const grid = document.getElementById('coffeeGrid');
+    grid.innerHTML = '';
     
-    sliderCards.forEach(card => {
-        const coffeeType = card.dataset.coffee;
-        if (coffeeType && coffeeData[coffeeType]) {
-            const img = document.createElement('img');
-            img.src = coffeeData[coffeeType].image;
-            img.alt = coffeeData[coffeeType].name;
-            
-            card.insertBefore(img, card.firstChild);
-        }
-    });
-}
-
-function renderCoffeeCards(coffeeType) {
-    const coffee = coffeeData[coffeeType];
-    const container = document.getElementById('coffeeCardsContainer');
-    
-    if (!coffee || !container) return;
-    
-    currentCoffeeType = coffeeType;
-    
-    container.innerHTML = '';
-    
-    coffee.items.forEach(item => {
-        const cardHTML = createCardHTML(item);
-        container.innerHTML += cardHTML;
-    });
-    
-    updateActiveSlide(coffeeType);
-    
-    setupAddToCartHandlers();
-}
-
-function createCardHTML(item) {
-    return `
-        <div class="card" data-id="${item.id}">
-            <img src="${item.image}" alt="${item.name}">
-            <p>${item.name}</p>
-            <div class="instruments">
-                <p>${item.price}</p>
-                <div class="plus">
-                    <button type="button" name="${item.buttonName}">
-                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path fill-rule="evenodd" clip-rule="evenodd" d="M1.30038 9.10202H14.3041C15.0219 9.10202 15.6045 8.51945 15.6045 7.80164C15.6045 7.08384 15.0219 6.50127 14.3041 6.50127H1.30038C0.582568 6.50127 0 7.08384 0 7.80164C0 8.51945 0.582568 9.10202 1.30038 9.10202Z"/>
-                            <path fill-rule="evenodd" clip-rule="evenodd" d="M9.10301 14.3041V1.30038C9.10301 0.582568 8.52044 0 7.80263 0C7.08483 0 6.50226 0.582568 6.50226 1.30038V14.3041C6.50226 15.0219 7.08483 15.6045 7.80263 15.6045C8.52044 15.6045 9.10301 15.0219 9.10301 14.3041Z"/>
-                        </svg>
-                    </button>
+    coffees.forEach(coffee => {
+        const card = document.createElement('div');
+        card.className = 'coffee-card';
+        card.innerHTML = `
+            <img src="${coffee.image}" alt="${coffee.name}" class="coffee-card-image">
+            <div class="coffee-card-body">
+                <h3 class="coffee-card-title">${coffee.name}</h3>
+                <p class="coffee-card-desc">${coffee.description}</p>
+                <div class="coffee-card-footer">
+                    <span class="coffee-price">${coffee.basePrice} ₽</span>
+                    <button class="coffee-card-btn" data-coffee-id="${coffee.id}">Добавить</button>
                 </div>
             </div>
-        </div>
-    `;
-}
-
-
-function setupSliderHandlers() {
-    const sliderCards = document.querySelectorAll('.slider-card');
-    
-    sliderCards.forEach(card => {
-        card.addEventListener('click', function() {
-            const coffeeType = this.dataset.coffee;
-            if (coffeeType) {
-                renderCoffeeCards(coffeeType);
-            }
-        });
+        `;
+        grid.appendChild(card);
     });
-}
-
-function setupArrowHandlers() {
-    const prevArrow = document.querySelector('.prev-slider');
-    const nextArrow = document.querySelector('.next-slider');
-    
-    if (prevArrow) {
-        prevArrow.addEventListener('click', showPreviousCoffee);
-    }
-    
-    if (nextArrow) {
-        nextArrow.addEventListener('click', showNextCoffee);
-    }
-}
-
-function showPreviousCoffee() {
-    const coffeeTypes = Object.keys(coffeeData);
-    const currentIndex = coffeeTypes.indexOf(currentCoffeeType);
-    const prevIndex = (currentIndex - 1 + coffeeTypes.length) % coffeeTypes.length;
-    
-    renderCoffeeCards(coffeeTypes[prevIndex]);
-}
-
-function showNextCoffee() {
-    const coffeeTypes = Object.keys(coffeeData);
-    const currentIndex = coffeeTypes.indexOf(currentCoffeeType);
-    const nextIndex = (currentIndex + 1) % coffeeTypes.length;
-    
-    renderCoffeeCards(coffeeTypes[nextIndex]);
-}
-
-
-function updateActiveSlide(coffeeType) {
-    const allSlides = document.querySelectorAll('.slider-card');
-    allSlides.forEach(slide => {
-        slide.classList.remove('active');
-        
-        const img = slide.querySelector('img');
-        const text = slide.querySelector('p');
-        
-        if (img) img.style.backgroundColor = '#FFFFFF';
-        if (text) text.style.backgroundColor = '#FFFFFF';
-        slide.style.backgroundColor = '#FFFFFF';
-        slide.style.border = 'none';
-    });
-    
-    const activeSlide = document.querySelector(`.slider-card[data-coffee="${coffeeType}"]`);
-    if (activeSlide) {
-        activeSlide.classList.add('active');
-        
-        const img = activeSlide.querySelector('img');
-        const text = activeSlide.querySelector('p');
-        
-        if (img) img.style.backgroundColor = '#AC8F64';
-        if (text) {
-            text.style.backgroundColor = '#AC8F64';
-            text.style.color = '#483431';
-        }
-        activeSlide.style.backgroundColor = '#AC8F64';
-        activeSlide.style.border = '2px solid #000000';
-    }
-}
-
-function setupAddToCartHandlers() {
-    const addButtons = document.querySelectorAll('.plus button');
-    
-    addButtons.forEach(button => {
-        button.addEventListener('click', function(e) {
-            e.preventDefault();
-            e.stopPropagation();
-            
-            const card = this.closest('.card');
-            const coffeeId = card.dataset.id;
-            const coffeeName = card.querySelector('p').textContent;
-            const coffeePrice = card.querySelector('.instruments p').textContent;
-            const coffeeImage = card.querySelector('img').src;
-            
-            goToCoffeeSelection({
-                id: coffeeId,
-                name: coffeeName,
-                price: coffeePrice,
-                image: coffeeImage,
-                type: currentCoffeeType
-            });
-        });
-    });
-}
-
-function goToCoffeeSelection(coffeeData) {
-    
-    localStorage.setItem('selectedCoffee', JSON.stringify(coffeeData));
-    
-    window.location.href = 'coffee.html';
-}
-
-
-function addToCart(itemName) {
-    console.log(`Товар добавлен в корзину: ${itemName}`);
-    
-    updateCartCounter();
-}
-
-function updateCartCounter() {
-    const cartCounter = document.getElementById('num');
-    if (cartCounter) {
-        let currentCount = parseInt(cartCounter.textContent) || 0;
-        cartCounter.textContent = currentCount + 1;
-    }
-}
-
-
-function setupSearchHandler() {
-    const searchInput = document.querySelector('#coffee');
-    if (searchInput) {
-        searchInput.addEventListener('input', function(e) {
-            filterCoffeeCards(e.target.value.toLowerCase());
-        });
-    }
-}
-
-
-function filterCoffeeCards(searchTerm) {
-    const currentCoffee = coffeeData[currentCoffeeType];
-    if (!currentCoffee) return;
-    
-    const container = document.getElementById('coffeeCardsContainer');
-    container.innerHTML = '';
-    
-    const filteredItems = currentCoffee.items.filter(item => 
-        item.name.toLowerCase().includes(searchTerm)
-    );
-    
-    if (filteredItems.length == 0) {
-        container.innerHTML = '<p class="no-results">Ничего не найдено</p>';
-        return;
-    }
-    
-    filteredItems.forEach(item => {
-        const cardHTML = createCardHTML(item, currentCoffeeType);
-        container.innerHTML += cardHTML;
-    });
-    
-    setupAddToCartHandlers();
 }
