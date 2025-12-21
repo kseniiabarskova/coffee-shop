@@ -17,18 +17,21 @@
 
 html {
     font-size: 16px;
+    
 }
 
 body {
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     background-color: #755C48;
     color: #5D4037;
+
 }
 
 header {
     background-color: #4D220E;
     padding: 1rem;
-
+    z-index : 100;
+    /* position: sticky; */
 }
 
 .header-container {
@@ -41,7 +44,7 @@ header {
 }
 
 .logo {
-    font-size: 1.5rem;
+    font-size: 24px;
     font-weight: 600;
     color: white;
     text-decoration: none;
@@ -67,18 +70,17 @@ header {
 
 .order-status {
     background: white;
-    padding: 0.5rem 1rem;
+    padding: 8px 16px;
     border-radius: 4px;
-    font-size: 0.9rem;
+    font-size: 1rem;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 8px;
     cursor: pointer;
     border: 1px solid #BCAAA4; 
 }
 
-.order-count {
-    
+/* .order-count {
     color: white;
     width: 22px;
     height: 22px;
@@ -100,32 +102,27 @@ header {
     width: 24px;
     height: 2px;
     background: white;
-}
+} */
 
-/* main {
+main {
     max-width: 1440px;
     margin: 0 auto;
-    padding: 1.5rem;
+    padding: 24px;
     display: flex;
-    gap: 2rem;
+    gap: 50px;
     align-items: flex-start;
     position: relative;
-} */
+
+}
 
 
 .coffee-filters {
     width: 20%;
-    
     background-color: #5B3A29;
     padding: 1.5rem;
     border-radius: 4px;
     border: 1px solid #755C48;
-    position: sticky;
-    top: 100px;
 }
-
-
-
 .coffee-types-div {
     display: flex;
     flex-direction: column;
@@ -139,7 +136,6 @@ header {
     border-radius: 4px;
     cursor: pointer;
     font-size: 0.9rem;
-    text-align: left;
 
 }
 
@@ -148,9 +144,11 @@ header {
     background: #4D220E;
     color: white;
     border-color: #5B3A29;
+    transition: all 0.3s ease-in;
 }
 
 .coffee-grid {
+    width: 70%;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 1.5rem;
@@ -160,7 +158,7 @@ header {
     background: white;
     border-radius: 4px;
     overflow: hidden;
-    border: 1px solid var(--border-color);
+    border: 1px solid #5B3A29;
     cursor: pointer;
     display: flex;
     flex-direction: column;
@@ -168,7 +166,7 @@ header {
 }
 
 .coffee-card:hover {
-    border-color: var(--primary-color);
+    border-color: #BCAAA4;
 }
 
 .coffee-card-image {
@@ -190,14 +188,13 @@ header {
     font-size: 1rem;
     font-weight: 600;
     margin-bottom: 0.5rem;
-    color: var(--primary-color);
+    color: #4D220E;
 }
 
 .coffee-card-desc {
     font-size: 0.85rem;
-    color: #666;
+    color: #755C48;
     margin-bottom: 1rem;
-    line-height: 1.4;
     flex: 1;
 }
 
@@ -207,5 +204,225 @@ header {
     align-items: center;
     margin-top: auto;
     padding-top: 1rem;
-    border-top: 1px solid var(--border-color);
+    border-top: 1px solid #BCAAA4;
+}
+
+.coffee-card-btn {
+    background: #755C48;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    height: 40px;
+    width: 110px;
+}
+
+.coffee-card-btn:hover {
+    background: #4D220E;
+    transition: all 0.3s ease-in;
+}
+
+.detail-page {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.detail-page.active {
+    display: flex;
+}
+
+.detail-modal {
+    background: white;
+    border-radius: 4px;
+    padding: 1.5rem;
+    /* max-width: 500px; */
+    width: 35%;
+    height: 90%;
+    overflow-y: auto;
+    border: 1px solid #BCAAA4;
+}
+
+
+
+.detail-close {
+    float: right;
+    font-size: 1rem;
+    font-weight: 500px;
+    cursor: pointer;
+    color: #4D220E;
+    
+}
+
+.detail-image {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    background: #f8f9fa;
+}
+
+.detail-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #4D220E;
+    margin-bottom: 0.75rem;
+}
+
+.detail-desc {
+    font-size: 0.9rem;
+    color: #755C48;
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+}
+
+.detail-section {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    /* border-bottom: 1px solid #BCAAA4; */
+}
+
+.detail-section-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #4D220E;
+    margin-bottom: 0.75rem;
+    text-transform: uppercase;
+}
+
+.size-buttons{
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.coffee-size-btn {
+    padding: 0.75rem 1rem;
+    background:  #BC987E;
+    color: white;
+    border: 1px solid #BCAAA4;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+
+}
+
+.coffee-size-btn:hover,
+.coffee-size-btn.active {
+    background: #79553D;
+    transition: all 0.3s ease-in;
+}
+
+.milk-buttons{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+}
+.coffee-milk-btn {
+    padding: 0.75rem 1rem;
+    background:  #BC987E;
+    color: white;
+    border: 1px solid #BCAAA4;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    height: 50px;
+}
+
+.coffee-milk-btn:hover,
+.coffee-milk-btn.active {
+    background: #79553D;
+    transition: all 0.3s ease-in;
+}
+
+.detail-section-check{
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.quantity-control {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.quantity-btn {
+    background: #BC987E;
+    color: white;
+    border: 1px solid #BC987E;
+    width: 36px;
+    height: 36px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+
+}
+
+.quantity-btn:hover {
+    background:  #79553D;
+    
+}
+
+.quantity-value {
+    font-size: 1rem;
+    font-weight: 600;
+    min-width: 40px;
+    text-align: center;
+}
+
+.detail-price {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #4D220E;
+    margin: 1.5rem 0;
+    padding-top: 1.5rem;
+    border-top: 2px solid #BCAAA4;
+}
+
+.detail-actions {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn-primary,
+.btn-secondary {
+    flex: 1;
+    padding: 0.75rem;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: #79553D;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #4D220E;
+    transition: all 0.3s ease-in;
+}
+
+.btn-secondary {
+    background: white;
+    color: #4D220E;
+    border: 1px solid #BCAAA4;
+}
+
+.btn-secondary:hover {
+    background: #e3dbdb;
+    transition: all 0.3s ease-in;
 }

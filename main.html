@@ -28,6 +28,7 @@
             </div>
         </div>
     </header>
+    
     <main>
         <div class="coffee-filters">
             <div class="coffee-types-div">
@@ -39,13 +40,75 @@
                 <button class="coffee-type-btn" data-type="flatwhite">Флэт Уайт</button>
             </div>
         </div>
+        
+        
         <div class="coffee-grid" id="coffeeGrid"></div>
-        </div>
     </main>
     
+    <div class="detail-page" id="detailPage">
+        <div class="detail-modal">
+            <span class="detail-close" id="detailClose">✕</span>
+            
+            <img src="" alt="" class="detail-image" id="detailImage">
+            <h2 class="detail-title" id="detailTitle"></h2>
+            <p class="detail-desc" id="detailDesc"></p>
 
+            <div class="detail-section">
+                <h2 class="detail-section-title">Размер</h2>
+                <div class="size-buttons" id="sizeButtons">
+                    <button class="coffee-size-btn active" data-type="mini" >Маленький</button>
+                    <button class="coffee-size-btn" data-type="medium">Средний (+50 ₽)</button>
+                    <button class="coffee-size-btn" data-type="big">Большой (+100 ₽)</button>
+                </div>
+            </div>
 
+            <div class="detail-section">
+                <h2 class="detail-section-title">Тип молока</h2>
+                <div class="milk-buttons" id="milkButtons">
+                    <button class="coffee-milk-btn active" data-type="standart" >Обычное молоко </button>
+                    <button class="coffee-milk-btn" data-type="soy">Соевое молоко (+30 ₽)</button>
+                    <button class="coffee-milk-btn" data-type="oves">Овсяное молоко (+50 ₽)</button>
+                    <button class="coffee-milk-btn" data-type="coconut">Кокосовое молоко (+50 ₽)</button>
+                </div>
+            </div>
 
+            <div class="detail-section">
+                <h2 class="detail-section-title">Дополнительно</h2>
+                <div class="detail-section-check">
+                    <label>
+                        <input type="checkbox" id="sugarCheckbox">
+                        <span>Сахар (+15 ₽)</span>
+                    </label>
+                    <label>
+                        <input type="checkbox" id="syrupCheckbox">
+                        <span>Сироп (+30 ₽)</span>
+                    </label>  
+                </div>
+                
+            </div>  
+
+            <div class="detail-section">
+                <h2 class="detail-section-title">Количество</h2>
+                <div class="quantity-control">
+                    <button class="quantity-btn" id="quantityMinus">-</button>
+                    <div class="quantity-value" id="quantityValue">1</div>
+                    <button class="quantity-btn" id="quantityPlus">+</button>
+                </div>
+            </div>
+
+            <div class="detail-price">
+                <span>Итого: </span>
+                <span id="detailPrice">0 ₽</span> 
+            </div>
+
+            <div class="detail-actions">
+                <button class="btn-primary" id="addToOrderBtn">Добавить в заказ</button>
+                <button class="btn-secondary" id="detailCancelBtn">Отмена</button>
+            </div>
+            
+
+        </div>
+    </div>
     <script src="script.js"></script>
 </body>
 </html>

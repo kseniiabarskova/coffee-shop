@@ -137,59 +137,67 @@ const coffeeData = [
     }
 ];
 
-
 let selectedType = 'all';
+let currentCoffee = null;
+let currentSize = 'mini';
+let currentMilk = 'standart';
+let currentQuantity = 1;
+let currentExtras = { sugar: false, syrup: false };
+let order = [];
 
-document.addEventListener('DOMContentLoaded', function() {
-    // Обработчики для кнопок фильтров
-    document.querySelectorAll('.coffee-type-btn').forEach(btn => {
-        btn.addEventListener('click', function() {
-            // Удаляем активный класс у всех кнопок
-            document.querySelectorAll('.coffee-type-btn').forEach(b => {
-                b.classList.remove('active');
-            });
-            // Добавляем активный класс нажатой кнопке
-            this.classList.add('active');
-            // Обновляем выбранный тип
-            selectedType = this.dataset.type;
-            // Фильтруем карточки
-            filterAndRenderCoffee();
-        });
-    });
-    
-    // Обработчик поиска
-    document.getElementById('searchInput').addEventListener('input', function(e) {
-        filterAndRenderCoffee(e.target.value);
-    });
-    
-    // Первоначальная отрисовка
-    filterAndRenderCoffee();
-});
+function saveOrderToStorage() {
+    localStorage.setItem('coffeeOrder', JSON.stringify(order));
+}
 
-document.addEventListener('DOMContentLoaded', function() {
-    filterAndRenderCoffee(); 
-});
+function loadOrderFromStorage() {
+    const saved = localStorage.getItem('coffeeOrder');
+    if (saved) {
+        order = JSON.parse(saved);
+    }
+}
+
+
+// document.addEventListener('DOMContentLoaded', function() {
+//     document.querySelectorAll('.coffee-type-btn').forEach(btn => {
+//         btn.addEventListener('click', function() {
+            
+//             document.querySelectorAll('.coffee-type-btn').forEach(b => {
+//                 b.classList.remove('active');
+//             });
+            
+//             this.classList.add('active');
+//             selectedType = this.dataset.type;
+            
+//             filterAndRenderCoffee();
+//         });
+//     });
+//     document.getElementById('searchInput').addEventListener('input', function(e) {
+//         filterAndRenderCoffee(e.target.value);
+//     });
+    
+//     filterAndRenderCoffee();
+// });
 
 function filterAndRenderCoffee(searchTerm = '') {
     let filtered = coffeeData;
-
     if (selectedType !== 'all') {
         filtered = filtered.filter(c => c.type === selectedType);
     }
-
     if (searchTerm) {
         const q = searchTerm.toLowerCase();
-        filtered = filtered.filter(c =>
-            c.name.toLowerCase().includes(q)
-        );
+        filtered = filtered.filter(c => c.name.toLowerCase().includes(q));
     }
-
     renderCoffeeCards(filtered);
 }
 
 function renderCoffeeCards(coffees) {
     const grid = document.getElementById('coffeeGrid');
     grid.innerHTML = '';
+
+    if (coffees.length === 0) {
+        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:2rem;color:#BCAAA4;">Кофе не найден</div>';
+        return;
+    }
     
     coffees.forEach(coffee => {
         const card = document.createElement('div');
@@ -205,6 +213,203 @@ function renderCoffeeCards(coffees) {
                 </div>
             </div>
         `;
+        card.querySelector('.coffee-card-btn').addEventListener('click', () => {
+            openDetail(coffee);
+        });
         grid.appendChild(card);
     });
 }
+
+
+function openDetail(coffee) {
+    currentCoffee = coffee;
+    currentSize = 'mini';
+    currentMilk = 'standart';
+    currentQuantity = 1;
+    currentExtras = { sugar: false, syrup: false };
+    
+    const image = document.getElementById('detailImage');
+    image.src = coffee.image;
+    document.getElementById('detailTitle').textContent = coffee.name;
+    document.getElementById('detailDesc').textContent = coffee.description;
+    
+    renderDetailOptions();
+    calculateDetailPrice();
+    
+    document.getElementById('detailPage').classList.add('active');
+    document.body.classList.add('modal-open');
+}
+
+function renderDetailOptions() {
+    document.querySelectorAll('.coffee-size-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.dataset.type === currentSize) {
+            btn.classList.add('active');
+        }
+    });
+    
+    document.querySelectorAll('.coffee-milk-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.dataset.type === currentMilk) {
+            btn.classList.add('active');
+        }
+    });
+    
+    const sugarCheckbox = document.getElementById('sugarCheckbox');
+    const syrupCheckbox = document.getElementById('syrupCheckbox');
+    
+    if (sugarCheckbox) 
+        sugarCheckbox.checked = currentExtras.sugar;
+    if (syrupCheckbox) 
+        syrupCheckbox.checked = currentExtras.syrup;
+    
+    document.getElementById('quantityValue').textContent = currentQuantity;
+}
+
+function calculateDetailPrice() {
+    let price = currentCoffee.basePrice;
+    
+    const sizePrices = {
+        'mini': 0,     
+        'medium': 50,  
+        'big': 100     
+    };
+    const milkPrices = {
+        'standart': 0,   
+        'soy': 30,      
+        'oves': 50,   
+        'coconut': 50    
+    };
+    
+    if (sizePrices[currentSize] !== undefined) {
+        price += sizePrices[currentSize];
+    }
+    
+    if (milkPrices[currentMilk] !== undefined) {
+        price += milkPrices[currentMilk];
+    }
+
+    if (currentExtras.sugar) price += 15;
+    if (currentExtras.syrup) price += 30;
+
+    const total = price * currentQuantity;
+    document.getElementById('detailPrice').textContent = total;
+}
+
+function addToOrder() {
+    const orderItem = {
+        coffee: currentCoffee.id,
+        name: currentCoffee.name,
+        size: currentSize,
+        milk: currentMilk,
+        extras: {...currentExtras},
+        quantity: currentQuantity,
+        price: parseInt(document.getElementById('detailPrice').textContent)
+    };
+    const existingItem = order.find(item => 
+        item.coffeeId === orderItem.coffeeId &&
+        item.size === orderItem.size &&
+        item.milk === orderItem.milk &&
+        item.extras.sugar === orderItem.extras.sugar &&
+        item.extras.syrup === orderItem.extras.syrup
+    );
+    if (existingItem) {
+        existingItem.quantity += orderItem.quantity;
+    } else {
+        order.push(orderItem);
+    }
+    
+    saveOrderToStorage();
+    updateOrderCount();
+    closeDetail();
+    alert(`Добавлено в заказ: ${currentCoffee.name} x${currentQuantity}`);
+}
+
+
+function closeDetail() {
+    document.getElementById('detailPage').classList.remove('active');
+    document.body.classList.remove('modal-open');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    loadOrderFromStorage();
+    setupEventListeners();
+    filterAndRenderCoffee();
+    updateOrderDisplay();
+});
+
+function toggleOrderPanel() {
+    console.log('toggleOrderPanel: функция работает');
+    
+}
+
+function setupEventListeners() {
+    document.querySelectorAll('.coffee-type-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.coffee-type-btn').forEach(b => 
+                b.classList.remove('active'));
+            btn.classList.add('active');
+            selectedType = btn.dataset.type;
+            filterAndRenderCoffee();
+        });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+        filterAndRenderCoffee(e.target.value);
+    });
+
+    document.getElementById('detailClose').addEventListener('click', closeDetail);
+    document.getElementById('detailCancelBtn').addEventListener('click', closeDetail);
+    
+
+    document.getElementById('sizeButtons').addEventListener('click', e => {
+        if (e.target.classList.contains('coffee-size-btn')) {
+            document.querySelectorAll('.coffee-size-btn').forEach(b => {
+                b.classList.remove('active');
+            });
+            e.target.classList.add('active');
+            currentSize = e.target.dataset.type;
+            calculateDetailPrice();
+        }
+    });
+
+    document.getElementById('milkButtons').addEventListener('click', e => {
+        if (e.target.classList.contains('coffee-milk-btn')) {
+            document.querySelectorAll('.coffee-milk-btn').forEach(b => {
+                b.classList.remove('active');
+            });
+            e.target.classList.add('active');
+            currentMilk = e.target.dataset.type;
+            calculateDetailPrice();
+        }
+    });
+
+    document.getElementById('sugarCheckbox').addEventListener('change', e => {
+        currentExtras.sugar = e.target.checked;
+        calculateDetailPrice();
+    });
+
+    document.getElementById('syrupCheckbox').addEventListener('change', e => {
+        currentExtras.syrup = e.target.checked;
+        calculateDetailPrice();
+    });
+
+    document.getElementById('quantityPlus').addEventListener('click', () => {
+        currentQuantity++;
+        document.getElementById('quantityValue').textContent = currentQuantity;
+        calculateDetailPrice();
+    });
+
+    document.getElementById('quantityMinus').addEventListener('click', () => {
+        if (currentQuantity > 1) {
+            currentQuantity--;
+            document.getElementById('quantityValue').textContent = currentQuantity;
+            calculateDetailPrice();
+        }
+    });
+
+    document.getElementById('addToOrderBtn').addEventListener('click', addToOrder);
+    document.getElementById('orderStatusBtn').addEventListener('click', toggleOrderPanel);
+}
+
+
