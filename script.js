@@ -144,6 +144,7 @@ let currentMilk = 'standart';
 let currentQuantity = 1;
 let currentExtras = { sugar: false, syrup: false };
 let order = [];
+let orderItemId = 0; 
 
 function saveOrderToStorage() {
     localStorage.setItem('coffeeOrder', JSON.stringify(order));
@@ -153,30 +154,19 @@ function loadOrderFromStorage() {
     const saved = localStorage.getItem('coffeeOrder');
     if (saved) {
         order = JSON.parse(saved);
+        if (order.length > 0) {
+            orderItemId = Math.max(...order.map(item => item.id || 0));
+        }
     }
 }
 
-
-// document.addEventListener('DOMContentLoaded', function() {
-//     document.querySelectorAll('.coffee-type-btn').forEach(btn => {
-//         btn.addEventListener('click', function() {
-            
-//             document.querySelectorAll('.coffee-type-btn').forEach(b => {
-//                 b.classList.remove('active');
-//             });
-            
-//             this.classList.add('active');
-//             selectedType = this.dataset.type;
-            
-//             filterAndRenderCoffee();
-//         });
-//     });
-//     document.getElementById('searchInput').addEventListener('input', function(e) {
-//         filterAndRenderCoffee(e.target.value);
-//     });
-    
-//     filterAndRenderCoffee();
-// });
+function toggleOrderPanel() {
+    const orderPage = document.getElementById('orderPage');
+    orderPage.classList.toggle('active');
+    if (orderPage.classList.contains('active')) {
+        updateOrderDisplay();
+    }
+}
 
 function filterAndRenderCoffee(searchTerm = '') {
     let filtered = coffeeData;
@@ -220,7 +210,6 @@ function renderCoffeeCards(coffees) {
     });
 }
 
-
 function openDetail(coffee) {
     currentCoffee = coffee;
     currentSize = 'mini';
@@ -230,6 +219,7 @@ function openDetail(coffee) {
     
     const image = document.getElementById('detailImage');
     image.src = coffee.image;
+    image.alt = coffee.name;
     document.getElementById('detailTitle').textContent = coffee.name;
     document.getElementById('detailDesc').textContent = coffee.description;
     
@@ -293,38 +283,132 @@ function calculateDetailPrice() {
     if (currentExtras.syrup) price += 30;
 
     const total = price * currentQuantity;
-    document.getElementById('detailPrice').textContent = total;
+    document.getElementById('detailPrice').textContent = total + ' ₽';
 }
 
 function addToOrder() {
-    const orderItem = {
-        coffee: currentCoffee.id,
-        name: currentCoffee.name,
-        size: currentSize,
-        milk: currentMilk,
-        extras: {...currentExtras},
-        quantity: currentQuantity,
-        price: parseInt(document.getElementById('detailPrice').textContent)
-    };
-    const existingItem = order.find(item => 
-        item.coffeeId === orderItem.coffeeId &&
-        item.size === orderItem.size &&
-        item.milk === orderItem.milk &&
-        item.extras.sugar === orderItem.extras.sugar &&
-        item.extras.syrup === orderItem.extras.syrup
+    if (!currentCoffee) return;
+    
+
+    let price = currentCoffee.basePrice;
+    const sizePrices = { 'mini': 0, 'medium': 50, 'big': 100 };
+    const milkPrices = { 'standart': 0, 'soy': 30, 'oves': 50, 'coconut': 50 };
+    
+    price += sizePrices[currentSize] || 0;
+    price += milkPrices[currentMilk] || 0;
+    if (currentExtras.sugar) price += 15;
+    if (currentExtras.syrup) price += 30;
+    
+    const totalPrice = price * currentQuantity;
+    
+    const existingItemIndex = order.findIndex(item => 
+        item.coffeeId === currentCoffee.id &&
+        item.size === currentSize &&
+        item.milk === currentMilk &&
+        item.extras.sugar === currentExtras.sugar &&
+        item.extras.syrup === currentExtras.syrup
     );
-    if (existingItem) {
-        existingItem.quantity += orderItem.quantity;
+    
+    if (existingItemIndex !== -1) {
+        order[existingItemIndex].quantity += currentQuantity;
+        order[existingItemIndex].price += totalPrice;
     } else {
+        orderItemId++;
+        const orderItem = {
+            id: orderItemId,
+            coffeeId: currentCoffee.id,
+            name: currentCoffee.name,
+            size: currentSize,
+            milk: currentMilk,
+            extras: {...currentExtras},
+            quantity: currentQuantity,
+            price: totalPrice
+        };
         order.push(orderItem);
     }
     
     saveOrderToStorage();
-    updateOrderCount();
+    updateOrderDisplay();
     closeDetail();
     alert(`Добавлено в заказ: ${currentCoffee.name} x${currentQuantity}`);
 }
 
+function updateOrderDisplay() {
+    const totalItems = order.reduce((sum, item) => sum + item.quantity, 0);
+    const totalPrice = order.reduce((sum, item) => sum + item.price, 0);
+
+    document.getElementById('orderCountDisplay').textContent = totalItems;
+
+    const orderItemsContainer = document.getElementById('orderItems');
+    
+    if (order.length === 0) {
+        orderItemsContainer.innerHTML = '<div class="empty-order">Заказ пуст</div>';
+    } else {
+        orderItemsContainer.innerHTML = order.map(item => `
+            <div class="order-item">
+                <div class="order-item-info">
+                    <div class="order-item-name">${item.name}</div>
+                    <div class="order-item-details">
+                        ${getSizeName(item.size)} | ${getMilkName(item.milk)}
+                        ${item.extras.sugar ? '| Сахар' : ''}
+                        ${item.extras.syrup ? '| Сироп' : ''}
+                    </div>
+                    <div class="order-item-details">Кол-во: ${item.quantity}</div>
+                    <div class="order-item-price">${item.price} ₽</div>
+                </div>
+                <button class="order-item-remove" data-id="${item.id}">✕</button>
+            </div>
+        `).join('');
+
+        document.querySelectorAll('.order-item-remove').forEach(btn => {
+            btn.addEventListener('click', e => {
+                const id = parseInt(e.target.dataset.id);
+                order = order.filter(item => item.id !== id);
+                saveOrderToStorage();
+                updateOrderDisplay();
+            });
+        });
+    }
+
+    document.getElementById('totalItems').textContent = totalItems;
+    document.getElementById('totalPrice').textContent = totalPrice + ' ₽';
+}
+
+function getSizeName(size) {
+    const sizeNames = {
+        'mini': 'Маленький',
+        'medium': 'Средний',
+        'big': 'Большой'
+    };
+    return sizeNames[size] || size;
+}
+
+function getMilkName(milk) {
+    const milkNames = {
+        'standart': 'Обычное молоко',
+        'soy': 'Соевое молоко',
+        'oves': 'Овсяное молоко',
+        'coconut': 'Кокосовое молоко'
+    };
+    return milkNames[milk] || milk;
+}
+
+function checkout() {
+    if (order.length === 0) {
+        alert('Заказ пуст!');
+        return;
+    }
+
+    const totalPrice = order.reduce((sum, item) => sum + item.price, 0);
+
+    alert(`Спасибо за заказ!\nИтого: ${totalPrice} ₽\nВаш заказ принят!`);
+
+    order = [];
+    orderItemId = 0;
+    saveOrderToStorage();
+    updateOrderDisplay();
+    document.getElementById('orderPage').classList.remove('active'); // Исправлено здесь
+}
 
 function closeDetail() {
     document.getElementById('detailPage').classList.remove('active');
@@ -337,11 +421,6 @@ document.addEventListener('DOMContentLoaded', () => {
     filterAndRenderCoffee();
     updateOrderDisplay();
 });
-
-function toggleOrderPanel() {
-    console.log('toggleOrderPanel: функция работает');
-    
-}
 
 function setupEventListeners() {
     document.querySelectorAll('.coffee-type-btn').forEach(btn => {
@@ -360,7 +439,6 @@ function setupEventListeners() {
 
     document.getElementById('detailClose').addEventListener('click', closeDetail);
     document.getElementById('detailCancelBtn').addEventListener('click', closeDetail);
-    
 
     document.getElementById('sizeButtons').addEventListener('click', e => {
         if (e.target.classList.contains('coffee-size-btn')) {
@@ -409,7 +487,25 @@ function setupEventListeners() {
     });
 
     document.getElementById('addToOrderBtn').addEventListener('click', addToOrder);
-    document.getElementById('orderStatusBtn').addEventListener('click', toggleOrderPanel);
-}
 
+    document.getElementById('orderStatusBtn').addEventListener('click', toggleOrderPanel);
+
+    document.getElementById('orderPanelClose').addEventListener('click', () => {
+        document.getElementById('orderPage').classList.remove('active'); // Исправлено здесь
+    });
+
+    document.getElementById('checkoutBtn').addEventListener('click', checkout);
+
+    document.getElementById('detailPage').addEventListener('click', (e) => {
+        if (e.target.id === 'detailPage') {
+            closeDetail();
+        }
+    });
+
+    document.getElementById('orderPage').addEventListener('click', (e) => {
+        if (e.target.id === 'orderPage') {
+            document.getElementById('orderPage').classList.remove('active'); // Исправлено здесь
+        }
+    });
+}
 
