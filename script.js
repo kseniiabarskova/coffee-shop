@@ -167,6 +167,13 @@ function toggleOrderPanel() {
         updateOrderDisplay();
     }
 }
+function toggleBurgerMenu() {
+    const burgerMenu = document.getElementById('burgerMenu');
+    const coffeeFilters = document.querySelector('.coffee-filters');
+    
+    burgerMenu.classList.toggle('active');
+    coffeeFilters.classList.toggle('active');
+}
 
 function filterAndRenderCoffee(searchTerm = '') {
     let filtered = coffeeData;
@@ -436,6 +443,8 @@ function setupEventListeners() {
     document.getElementById('searchInput').addEventListener('input', e => {
         filterAndRenderCoffee(e.target.value);
     });
+
+    document.getElementById('burgerMenu').addEventListener('click', toggleBurgerMenu);
 
     document.getElementById('detailClose').addEventListener('click', closeDetail);
     document.getElementById('detailCancelBtn').addEventListener('click', closeDetail);

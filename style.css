@@ -20,8 +20,9 @@ body {
 header {
     background-color: #2a1c16;
     padding: 1rem;
+    top: 0;
     z-index : 100;
-    /* position: sticky; */
+    position: sticky;
 }
 
 .header-container {
@@ -52,11 +53,6 @@ header {
     border-radius: 4px;
 }
 
-/* .header-actions {
-    display: flex;
-    gap: 1rem;
-    align-items: center;
-} */
 
 .order-status {
     background: white;
@@ -70,29 +66,6 @@ header {
     border: 1px solid #BCAAA4; 
 }
 
-/* .order-count {
-    color: white;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 600;
-}
-
-.burger-menu {
-    display: none;
-    flex-direction: column;
-    gap: 4px;
-    cursor: pointer;
-}
-
-.burger-line {
-    width: 24px;
-    height: 2px;
-    background: white;
-} */
 
 main {
     max-width: 1440px;
@@ -101,7 +74,6 @@ main {
     display: flex;
     gap: 50px;
     align-items: flex-start;
-    position: relative;
 
 }
 
@@ -278,7 +250,6 @@ main {
 .detail-section {
     margin-bottom: 1.5rem;
     padding-bottom: 1.5rem;
-    /* border-bottom: 1px solid #BCAAA4; */
 }
 
 .detail-section-title {
@@ -423,7 +394,7 @@ main {
     padding: 0;
     width: 35%;
     height: 90%;
-    overflow: hidden;
+    overflow-y: auto;
     border: 1px solid #BCAAA4;
 }
 
@@ -439,6 +410,7 @@ main {
     justify-content: space-between;
     align-items: center;
     border-bottom: 1px solid #BCAAA4;
+
 }
 
 .order-panel-close {
@@ -457,7 +429,7 @@ main {
 .order-items {
     flex: 1;
     padding: 1rem;
-    overflow-y: auto;
+
 }
 
 .order-item {
@@ -557,3 +529,233 @@ main {
 .checkout-btn:hover {
     background: #2a1c16;
 }
+
+.burger-menu {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+}
+.burger-line {
+    width: 24px;
+    height: 2px;
+    background: white;
+}
+
+.burger-menu.active {
+    background: #786356;
+    border-radius: 4px;
+}
+
+@media (max-width: 768px) {
+
+    .coffee-filters {
+        display: none !important;
+    }
+    
+    .coffee-filters.active {
+        display: block !important;
+        position: fixed;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        background: #271b10;
+        padding: 20px;
+        z-index: 1000;
+    }
+
+    .burger-menu {
+        display: flex;
+        order: 2;
+    }
+
+    .coffee-filters {
+        display: none;
+    }
+    
+    
+
+    .header-container {
+        display: grid;
+        grid-template-columns: auto auto;
+        grid-template-rows: auto auto;
+        gap: 10px;
+        align-items: center;
+        padding: 10px 0;
+    }
+
+    .logo {
+        grid-column: 1;
+        grid-row: 1;
+        font-size: 22px;
+    }
+
+    .search-box {
+        grid-column: 1 / span 2;
+        grid-row: 2;
+        max-width: none;
+        margin-top: 5px;
+    }
+
+    .header-actions {
+        grid-column: 2;
+        grid-row: 1;
+        display: flex;
+        gap: 15px;
+        justify-content: flex-end;
+        align-items: center;
+    }
+
+    .order-panel {
+        max-width: 95%;
+        width: 95%;
+    }
+
+    .coffee-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .detail-modal {
+        padding: 1.25rem;
+        width: 90%;
+        max-width: 500px;
+    }
+
+    .size-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .milk-buttons {
+        grid-template-columns: 1fr;
+    }
+    
+    .coffee-card {
+        min-height: auto;
+        height: auto;
+    }
+    
+    .coffee-card-image {
+        height: 300px;
+    }
+    
+    .coffee-card-body {
+        padding: 1.25rem;
+    }
+    
+    .coffee-card-title {
+        font-size: 1.2rem;
+        margin-bottom: 0.75rem;
+    }
+    
+    .coffee-card-desc {
+        font-size: 1rem;
+        line-height: 1.5;
+        margin-bottom: 1rem;
+    }
+    
+    .coffee-price {
+        font-size: 1.3rem;
+        height: auto;
+    }
+    
+    .coffee-card-btn {
+        height: 45px;
+        font-size: 1rem;
+        padding: 0.75rem 1.25rem;
+        min-width: 120px;
+    }
+}
+
+@media (max-width: 380px) {
+    html {
+        font-size: 14px;
+    }
+
+    .header-container {
+        grid-template-columns: 1fr auto;
+        gap: 8px;
+        padding: 8px 0;
+    }
+
+    .logo {
+        font-size: 20px;
+        align-self: center;
+    }
+
+    .search-box {
+        order: 0;
+        grid-column: 1 / span 2;
+        grid-row: 2;
+        width: 100%;
+        margin-top: 0;
+    }
+
+    .header-actions {
+        gap: 10px;
+    }
+
+    .order-status {
+        padding: 6px 12px;
+        font-size: 0.9rem;
+    }
+
+    .burger-menu {
+        padding: 5px;
+    }
+
+    .coffee-grid {
+        gap: 15px;
+    }
+
+    .detail-modal {
+        padding: 1rem;
+        width: 95%;
+        max-width: none;
+        height: 95%;
+    }
+
+    .detail-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        width: 100%;
+    }
+
+    .coffee-card-image {
+        height: 220px;
+    }
+    
+    .coffee-card-btn {
+        min-width: 100px;
+        padding: 0.7rem 1rem;
+        font-size: 0.95rem;
+    }
+    
+    .coffee-card-title {
+        font-size: 1.1rem;
+    }
+    
+    .coffee-card-desc {
+        font-size: 0.95rem;
+    }
+    
+    header {
+        padding: 0.75rem 1rem;
+    }
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+.burger-menu.active {
+    background: #786356;
+    border-radius: 4px;
+    padding: 5px;
+}
+
